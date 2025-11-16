@@ -8,6 +8,7 @@ export interface ImageWithTopic {
 export interface MapGenerationRequest {
   topic: string;
   description?: string;
+  visualDescription?: string; // optional visual/style description for AI to generate colors
   mapType: MapType;
   images?: ImageWithTopic[]; // images with associated topics
 }
@@ -23,4 +24,10 @@ export interface ImageUpload {
   preview: string;
   base64?: string;
   topic: string; // keyword/topic this image represents
+}
+
+export interface DiagramStyle {
+  theme: 'sky' | 'earth' | 'sunset';
+  fontSize?: number;
+  fontFamily?: string;
 }

@@ -8,7 +8,7 @@ export const runtime = 'edge';
 export async function POST(req: NextRequest) {
   try {
     const body: MapGenerationRequest = await req.json();
-    const { topic, description, mapType, images } = body;
+    const { topic, description, visualDescription, mapType, images } = body;
 
     // Validate input
     if (!topic || !topic.trim()) {
@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
     const mermaidCode = await generateMermaidDiagram({
       topic: topic.trim(),
       description: description?.trim(),
+      visualDescription: visualDescription?.trim(),
       mapType: mapType as MapType,
       images,
     });
